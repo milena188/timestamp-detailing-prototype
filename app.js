@@ -129,6 +129,7 @@
     if (s.step === 5) {
       h += '<div style="display: flex; flex-direction: column; gap: 14px"><h3>Ваш розрахунок</h3><p class="price">Від ' + num(c.sum) + ' до ' + num(c.to) + ' €</p>';
       h += '<p>Привезти: <strong>' + esc(fmtDate(s.date) + ', ' + s.time) + '</strong> · Забрати: <strong>орієнтовно ' + esc(fmtDate(c.pick)) + '</strong></p>';
+      h += '<div class="dayprev"><strong>Ваш день з Timestamp</strong><ol><li><strong>' + esc(fmtDate(s.date) + ', ' + s.time) + '</strong> — привозите ' + esc(s.model || 'авто') + ', огляд при вас: точна ціна й година.</li><li>Під час роботи — фото кожного етапу з часом у WhatsApp.</li><li>Знайдемо щось нове — напишемо і чекатимемо вашого «так».</li><li><strong>Орієнтовно ' + esc(fmtDate(c.pick)) + '</strong> — забираєте у названу годину.</li></ol></div>';
       h += '<p style="color: #444">Ціна з ПДВ. Залежить від розміру авто і стану лаку та салону. Точну ціну й годину скажемо на огляді — він входить у запис безкоштовно.</p><p style="color: #444">Запізнимося з нашої вини — −5 % за годину.</p>';
       if (c.deadlineIssue) h += '<div class="box" role="alert"><strong>До ' + esc(fmtShort(s.deadline)) + ' не встигнемо. Найближча дата готовності — ' + esc(fmtDate(c.pick)) + '. Підходить?</strong><button type="button" class="btn ghost self" data-act="accept">Так, підходить</button></div>';
       h += '<div style="display: flex; flex-wrap: wrap; gap: 10px"><button type="button" class="btn" data-act="book" style="min-height: 52px">Забронювати цю дату</button><button type="button" class="btn ghost" data-act="openSave" style="min-height: 52px">Надіслати розрахунок на email</button></div>';
@@ -197,6 +198,9 @@
     if (s.step > 1 && s.step < 7) s.step = 2;
     render();
   });
+
+  var ba = document.querySelector('.ba');
+  if (ba) ba.querySelector('input').addEventListener('input', function (ev) { ba.style.setProperty('--pos', ev.target.value + '%'); });
 
   render();
 })();

@@ -46,35 +46,35 @@
 
 <section id="how" class="alt">
   <div class="wrap">
-    <span class="ux">UX-мета: закрити страх «не попередять, ціна виросте» — показати фішку Timestamp (цитати 7, 14)</span>
-    <h2>Ви знаєте, що з авто, без жодного дзвінка</h2>
-    <p class="lead">Не треба питати «чи готово?» — ми пишемо першими.</p>
-    <div style="display: flex; flex-wrap: wrap; gap: 40px">
-      <ol class="steps">
-        <li class="card"><span><strong>1 · Розрахунок</strong>Обираєте послуги й дату. Бачите ціну «від–до» і час, коли забрати.</span></li>
-        <li class="card"><span><strong>2 · Огляд у день здачі</strong>Дивимося авто при вас і називаємо точну ціну й годину.</span></li>
-        <li class="card"><span><strong>3 · Фото етапів</strong>Після кожного етапу — фото з часом. Знайшли щось нове — пишемо і чекаємо вашого «так».</span></li>
-        <li class="card"><span><strong>4 · Забираєте</strong>У названу годину. Запізнилися з нашої вини — мінус 5 % з рахунку за кожну годину.</span></li>
-      </ol>
+    <span class="ux">UX-мета: «зачепити» — показати один реальний день з Timestamp: людина бачить роботу над авто, а не обіцянку (цитати 7, 14)</span>
+    <h2>Ви не дзвоните — ми пишемо першими</h2>
+    <p class="lead">Ваш день з Timestamp — приклад: Audi A6, пакет «Здати лізинг або продати».</p>
+    <div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
+      <ol class="day" aria-label="Один день з Timestamp, приклад"><li><strong class="t">08:30</strong><p class="tt">Привезли авто</p><p class="muted">Огляд при вас: точна ціна й година — 18:00.</p></li><li><strong class="t">10:15</strong><p class="tt">Хімчистка салону</p><p class="muted">Фото «до» і «в процесі» — у WhatsApp.</p></li><li><strong class="t">13:40</strong><p class="tt">Знайшли пляму, глибшу, ніж було видно</p><p class="muted">Пишемо з фото й варіантами. Ви обираєте забрати о 18:00, як домовлялися.</p></li><li><strong class="t">14:20</strong><p class="tt">Полірування завершили</p><p class="muted">Фото лаку після — у WhatsApp.</p></li><li><strong class="t">17:10</strong><p class="tt">Фотозвіт стану готовий</p><p class="muted">Для лізингової компанії чи покупця — залишається у вас.</p></li><li><strong class="t">18:00</strong><p class="tt">Забираєте вчасно</p><p class="muted">Запізнилися б з нашої вини — мінус 5 % за кожну годину.</p></li></ol>
       <div class="phone" aria-label="Приклад повідомлень у WhatsApp">
         <span class="muted" style="font-size: 13px; text-align: center">WhatsApp · Timestamp Detailing (приклад)</span>
-        <div class="msg"><div class="ph" style="height: 90px; margin-bottom: 8px; font-size: 12px; border: 0">[фото після полірування]</div>Полірування завершили о 14:20 — фото нижче. Кераміка висохне до 18:00. Вам так зручно забрати?</div>
-        <div class="msg">Знайшли, що ця частина дуже забруднена, потрібен ще один прохід очищення. Авто буде готове о 19:00, а не о 18:00, як домовлялися. Вам так зручно?
-          <div class="opts"><span>Забрати о 19:00</span><span>Забрати о 18:00 без додаткового проходу</span><span>Інший день</span></div></div>
-        <div class="msg">На лівому крилі глибока подряпина — фото нижче. Її прибере ще один крок полірування: +[сума] €. Робимо?
-          <div class="opts" style="flex-direction: row"><span style="flex: 1">Так, робіть</span><span style="flex: 1">Ні, залиште</span></div></div>
+        <div class="msg"><div class="ph" style="height: 90px; margin-bottom: 8px; font-size: 12px; border: 0">[фото після полірування]</div>Полірування завершили о 14:20 — фото нижче. Авто буде готове о 18:00. Вам так зручно забрати?</div>
+        <div class="msg">На задньому сидінні пляма глибша, ніж було видно на огляді. Ще один прохід чищення — і авто буде готове о 19:00, а не о 18:00. Вам так зручно?
+          <div class="opts"><span>Так, о 19:00</span><span>Забрати о 18:00 без проходу</span><span>Інший день</span></div></div>
+        <div class="msg">Авто готове. Фотозвіт стану — у вкладенні: знадобиться для лізингової компанії. Чекаємо вас.</div>
       </div>
     </div>
-    <a href="#calc" class="btn self">Порахувати ціну й час</a>
+    <a href="#calc" class="btn self">Порахувати свій день і ціну</a>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <span class="ux">UX-мета: довести результат на авто, як у людини, — страх за лак (цитати 10, 13)</span>
+    <span class="ux">UX-мета: «зачепити» результатом — людина сама тягне повзунок і бачить різницю на авто, як у неї (цитати 10, 13)</span>
     <h2>До і після — на авто, як ваше</h2>
-    <p class="lead">Під кожним фото — модель, послуги і скільки тривала робота.</p>
-    <div class="ba"><div style="background: #d8d8d8">[фото до]</div><div aria-hidden="true" style="flex: 0 0 4px; background: #1f1f1f"></div><div style="background: #ececec">[фото після]</div><span class="knob" aria-hidden="true">↔</span></div>
+    <p class="lead">Потягніть повзунок. Під кожним фото — модель, послуги і скільки тривала робота.</p>
+    <div class="ba" style="--pos: 50%">
+      <div class="after">[фото після]</div>
+      <div class="before"><div>[фото до]</div></div>
+      <span class="knob" aria-hidden="true">↔</span>
+      <span class="lbl l">до</span><span class="lbl r">після</span>
+      <input type="range" min="0" max="100" value="50" aria-label="Порівняти до і після">
+    </div>
     <p style="color: #444"><strong>Audi A6 C7</strong> · хімчистка, полірування у 2 кроки, кераміка · 5 годин <span class="tag" style="display: inline-block; margin-left: 6px">приклад</span></p>
     <a href="#calc" class="btn self">Порахувати для свого авто</a>
   </div>
@@ -82,13 +82,13 @@
 
 <section id="services" class="alt">
   <div class="wrap">
-    <span class="ux">UX-мета: чесно показати, від чого послуга захищає і від чого ні (цитати 11, 15)</span>
+    <span class="ux">UX-мета: допомогти обрати — чесно, але як пораду з наступним кроком, а не відмову (цитати 11, 15)</span>
     <h2>Що робить кожна послуга — і чого вона не зробить</h2>
     <div class="grid">
-      <article class="card"><div class="ph" style="height: 120px">[фото: салон]</div><h3>Хімчистка салону</h3><p><strong>від 159 €</strong></p><p class="muted">≈ 6 годин</p><p><strong>Робить:</strong> сидіння, килими, пластик, шкіра, запах.</p><p><strong>Не зробить:</strong> не відновить протерту чи порвану шкіру.</p><a href="#calc" class="btn ghost" data-svc="salon" style="margin-top: auto">Порахувати з цією послугою</a></article>
-      <article class="card"><div class="ph" style="height: 120px">[фото: лак до і після]</div><h3>Полірування</h3><p><strong>1 крок від 349 € · корекція у 2 кроки від 629 €</strong></p><p class="muted">≈ 1 день · ≈ 2 дні</p><p><strong>Прибирає:</strong> павутинку, голограми, дрібні подряпини.</p><p><strong>Не прибере:</strong> подряпину, яку відчуваєте нігтем, — вона глибша за верхній шар лаку.</p><a href="#calc" class="btn ghost" data-svc="pol1" style="margin-top: auto">Порахувати з цією послугою</a></article>
-      <article class="card"><div class="ph" style="height: 120px">[фото: вода на лаку]</div><h3>Кераміка</h3><p><strong>від 399 €</strong></p><p class="muted">≈ 2 дні</p><p><strong>Дає:</strong> блиск, вода й бруд скочуються, авто легше мити.</p><p><strong>Не захищає:</strong> від сколів і подряпин — для цього плівка.</p><a href="#calc" class="btn ghost" data-svc="cer" style="margin-top: auto">Порахувати з цією послугою</a></article>
-      <article class="card"><div class="ph" style="height: 120px">[фото: край плівки крупно]</div><h3>Плівка</h3><p><strong>перед від 1 700 €</strong></p><p class="muted">1–2 дні</p><p><strong>Захищає:</strong> від сколів камінням і дрібних подряпин.</p><p><strong>Хто відповідає:</strong> за пожовтіння — виробник плівки, за край, що відійшов, — ми.</p><a href="#calc" class="btn ghost" data-svc="film" style="margin-top: auto">Порахувати з цією послугою</a></article>
+      <article class="card"><div class="ph" style="height: 120px">[фото: салон]</div><h3>Хімчистка салону</h3><p><strong>від 159 €</strong></p><p class="muted">≈ 6 годин</p><p><strong>Найкраще для:</strong> сидіння, килими, пластик, шкіра, запах.</p><p><strong>Якщо потрібно більше:</strong> шкіра протерта чи порвана — на огляді скажемо, що з цим можна зробити.</p><a href="#calc" class="btn ghost" data-svc="salon" style="margin-top: auto">Порахувати з цією послугою</a></article>
+      <article class="card"><div class="ph" style="height: 120px">[фото: лак до і після]</div><h3>Полірування</h3><p><strong>1 крок від 349 € · корекція у 2 кроки від 629 €</strong></p><p class="muted">≈ 1 день · ≈ 2 дні</p><p><strong>Найкраще для:</strong> павутинка, голограми, дрібні подряпини — лак знову блищить.</p><p><strong>Якщо потрібно більше:</strong> подряпину, яку відчуваєте нігтем, прибере фарбування — скажемо ще на огляді.</p><a href="#calc" class="btn ghost" data-svc="pol1" style="margin-top: auto">Порахувати з цією послугою</a></article>
+      <article class="card"><div class="ph" style="height: 120px">[фото: вода на лаку]</div><h3>Кераміка</h3><p><strong>від 399 €</strong></p><p class="muted">≈ 2 дні</p><p><strong>Найкраще для:</strong> глибокий блиск, вода й бруд скочуються, авто легше мити.</p><p><strong>Якщо потрібно більше:</strong> від сколів захистить плівка — разом у пакеті «Захистити нове авто».</p><a href="#calc" class="btn ghost" data-svc="cer" style="margin-top: auto">Порахувати з цією послугою</a></article>
+      <article class="card"><div class="ph" style="height: 120px">[фото: край плівки крупно]</div><h3>Плівка</h3><p><strong>перед від 1 700 €</strong></p><p class="muted">1–2 дні</p><p><strong>Найкраще для:</strong> захист від сколів камінням і дрібних подряпин.</p><p><strong>Хто відповідає:</strong> за пожовтіння — виробник плівки, за край, що відійшов, — ми.</p><a href="#calc" class="btn ghost" data-svc="film" style="margin-top: auto">Порахувати з цією послугою</a></article>
     </div>
     <p style="color: #444">Додатково: покриття скла — 89 €. Ціни з ПДВ. Точна ціна — після огляду в день здачі.</p>
   </div>
@@ -110,7 +110,8 @@
 <section id="guarantee" class="alt">
   <div class="wrap">
     <span class="ux">UX-мета: закрити страх сегмента 3 «не встигнуть до дати» (цитата 9)</span>
-    <h2>Запізнилися з нашої вини — мінус 5 % за кожну годину</h2>
+    <h2>Ваш час коштує грошей. Наш — теж</h2>
+    <p class="lead">Не встигли до години, яку назвали після огляду, — мінус 5 % з рахунку за кожну годину запізнення.</p>
     <div class="grid">
       <div class="card"><span><strong style="display: block; margin-bottom: 6px">Умови</strong>Діє на годину, яку ми назвали після огляду. Знижка — з цього ж рахунку. Не діє, якщо час зсунула додаткова робота, яку ви погодили.</span></div>
       <div class="card"><span><strong style="display: block; margin-bottom: 6px">Після роботи</strong>Через 2–3 тижні — безкоштовний повторний огляд.</span></div>
