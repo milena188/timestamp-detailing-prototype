@@ -9,6 +9,18 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<div class="proto-bar" role="region" aria-label="Панель прототипу">
+  <span class="pb-name">Прототип · для куратора</span>
+  <button type="button" class="pb-toggle" aria-pressed="true">UX-мета: показано</button>
+  <nav aria-label="Сторінки прототипу">
+    <a href="/">Головна</a>
+    <a href="/?state=error#calc">Стан помилки</a>
+    <a href="/?state=thanks#calc">«Дякуємо»</a>
+    <a href="/404.html">404</a>
+    <a href="/impressum.html">Impressum</a>
+    <a href="/datenschutz.html">Datenschutz</a>
+  </nav>
+</div>
 
 <header class="top">
   <div class="bar">
@@ -31,7 +43,7 @@
     <span class="ux">UX-мета: за 5 секунд — що це, для якого авто і що робити далі (шляхи А2, Б2, В2)</span>
     <div class="hero">
       <div class="text">
-        <h1>Ціна і година, коли забрати авто, — ще до запису</h1>
+        <h1>Блиск, який видно. Година, яку тримаємо</h1>
         <p style="font-size: 19px; color: #444">Детейлінг у Starnberg: хімчистка, полірування, кераміка, плівка. Під час роботи — фото кожного етапу з часом.</p>
         <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px">
           <a href="#calc" class="btn" style="min-height: 52px">Порахувати ціну й час</a>
@@ -50,7 +62,7 @@
     <h2>Ви не дзвоните — ми пишемо першими</h2>
     <p class="lead">Ваш день з Timestamp — приклад: Audi A6, пакет «Здати лізинг або продати».</p>
     <div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
-      <ol class="day" aria-label="Один день з Timestamp, приклад"><li><strong class="t">08:30</strong><p class="tt">Привезли авто</p><p class="muted">Огляд при вас: точна ціна й година — 18:00.</p></li><li><strong class="t">10:15</strong><p class="tt">Хімчистка салону</p><p class="muted">Фото «до» і «в процесі» — у WhatsApp.</p></li><li><strong class="t">13:40</strong><p class="tt">Знайшли пляму, глибшу, ніж було видно</p><p class="muted">Пишемо з фото й варіантами. Ви обираєте забрати о 18:00, як домовлялися.</p></li><li><strong class="t">14:20</strong><p class="tt">Полірування завершили</p><p class="muted">Фото лаку після — у WhatsApp.</p></li><li><strong class="t">17:10</strong><p class="tt">Фотозвіт стану готовий</p><p class="muted">Для лізингової компанії чи покупця — залишається у вас.</p></li><li><strong class="t">18:00</strong><p class="tt">Забираєте вчасно</p><p class="muted">Запізнилися б з нашої вини — мінус 5 % за кожну годину.</p></li></ol>
+      <ol class="day" aria-label="Один день з Timestamp, приклад"><li><strong class="t">08:30</strong><p class="tt">Привезли авто</p><p class="muted">Огляд при вас: точна ціна й година — 18:00.</p></li><li><strong class="t">10:15</strong><p class="tt">Хімчистка салону</p><p class="muted">Фото «до» і «в процесі» — у WhatsApp.</p></li><li><strong class="t">13:40</strong><p class="tt">Знайшли пляму, глибшу, ніж було видно</p><p class="muted">Пишемо з фото й варіантами. Ви обираєте забрати о 18:00, як домовлялися.</p></li><li><strong class="t">14:20</strong><p class="tt">Полірування завершили</p><p class="muted">Фото лаку після — у WhatsApp.</p></li><li><strong class="t">17:10</strong><p class="tt">Фотозвіт стану готовий</p><p class="muted">Усі фото з часом — залишаються у вас. Знадобляться покупцю чи лізинговій компанії.</p></li><li><strong class="t">18:00</strong><p class="tt">Забираєте вчасно</p><p class="muted">Запізнилися б з нашої вини — мінус 5 % за кожну годину.</p></li></ol>
       <div class="phone" aria-label="Приклад повідомлень у WhatsApp">
         <span class="muted" style="font-size: 13px; text-align: center">WhatsApp · Timestamp Detailing (приклад)</span>
         <div class="msg"><div class="ph" style="height: 90px; margin-bottom: 8px; font-size: 12px; border: 0">[фото після полірування]</div>Полірування завершили о 14:20 — фото нижче. Авто буде готове о 18:00. Вам так зручно забрати?</div>
@@ -83,7 +95,7 @@
 <section id="services" class="alt">
   <div class="wrap">
     <span class="ux">UX-мета: допомогти обрати — чесно, але як пораду з наступним кроком, а не відмову (цитати 11, 15)</span>
-    <h2>Що робить кожна послуга — і чого вона не зробить</h2>
+    <h2>Що потрібно вашому авто і як обрати?</h2>
     <div class="grid">
       <article class="card"><div class="ph" style="height: 120px">[фото: салон]</div><h3>Хімчистка салону</h3><p><strong>від 159 €</strong></p><p class="muted">≈ 6 годин</p><p><strong>Найкраще для:</strong> сидіння, килими, пластик, шкіра, запах.</p><p><strong>Якщо потрібно більше:</strong> шкіра протерта чи порвана — на огляді скажемо, що з цим можна зробити.</p><a href="#calc" class="btn ghost" data-svc="salon" style="margin-top: auto">Порахувати з цією послугою</a></article>
       <article class="card"><div class="ph" style="height: 120px">[фото: лак до і після]</div><h3>Полірування</h3><p><strong>1 крок від 349 € · корекція у 2 кроки від 629 €</strong></p><p class="muted">≈ 1 день · ≈ 2 дні</p><p><strong>Найкраще для:</strong> павутинка, голограми, дрібні подряпини — лак знову блищить.</p><p><strong>Якщо потрібно більше:</strong> подряпину, яку відчуваєте нігтем, прибере фарбування — скажемо ще на огляді.</p><a href="#calc" class="btn ghost" data-svc="pol1" style="margin-top: auto">Порахувати з цією послугою</a></article>
@@ -97,7 +109,7 @@
 <section id="packages">
   <div class="wrap">
     <span class="ux">UX-мета: людина впізнає свою ситуацію і бачить ціну пакета без форми</span>
-    <h2>Три ситуації — три пакети</h2>
+    <h2>Оберіть свою ситуацію — решту зберемо ми</h2>
     <p class="lead">Пакет на 10 % дешевший, ніж ті самі послуги окремо.</p>
     <div class="grid">
       <article class="card" style="border-color: #8a8a8a"><h3 style="font-size: 22px">Відновити вживане авто</h3><p style="font-size: 24px; font-weight: 700">від 1 070 €</p><p class="muted">окремо — 1 187 € · 2–3 дні</p><p>Хімчистка + полірування у 2 кроки + кераміка.</p><p style="color: #444">Для авто, яке кілька років їздило без догляду.</p><a href="#calc" class="btn" data-pkg="restore" style="margin-top: auto">Порахувати цей пакет</a></article>
@@ -114,7 +126,7 @@
     <p class="lead">Не встигли до години, яку назвали після огляду, — мінус 5 % з рахунку за кожну годину запізнення.</p>
     <div class="grid">
       <div class="card"><span><strong style="display: block; margin-bottom: 6px">Умови</strong>Діє на годину, яку ми назвали після огляду. Знижка — з цього ж рахунку. Не діє, якщо час зсунула додаткова робота, яку ви погодили.</span></div>
-      <div class="card"><span><strong style="display: block; margin-bottom: 6px">Після роботи</strong>Через 2–3 тижні — безкоштовний повторний огляд.</span></div>
+      <div class="card"><span><strong style="display: block; margin-bottom: 6px">Після роботи</strong>Фотозвіт з усіма етапами й часом залишається у вас. Через 2–3 тижні — безкоштовний повторний огляд.</span></div>
       <div class="card"><span><strong style="display: block; margin-bottom: 6px">Хто за що відповідає</strong>За роботу — ми (напр., відійшов край плівки). За матеріал — виробник плівки (напр., пожовтіння).</span></div>
     </div>
     <a href="#calc" class="btn self">Порахувати ціну й час</a>
@@ -166,13 +178,14 @@
       </div>
       <div class="ph" style="flex: 1 1 320px; min-height: 200px; background: #d8d8d8">[мапа]</div>
     </div>
-    <p style="font-size: 14px; color: #444"><a href="#top">Impressum</a> · <a href="#top">Datenschutz</a> · © Timestamp Detailing</p>
+    <p style="font-size: 14px; color: #444"><a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a> · © Timestamp Detailing</p>
     <p style="font-size: 14px; color: #444">Стани для перегляду: <a href="?state=error#calc">помилка у формі</a> · <a href="?state=thanks#calc">екран «Дякуємо»</a> · <a href="./#calc">з початку</a></p>
   </div>
 </footer>
 
 <div class="sticky-cta"><a href="#calc" class="btn">Порахувати ціну й час</a></div>
 
+<script src="proto.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

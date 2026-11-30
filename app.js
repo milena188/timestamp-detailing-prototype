@@ -96,7 +96,7 @@
     var c = calc(), h = '';
     var stepNo = s.step === 6 ? 5 : Math.min(s.step, 4);
     if (s.step <= 6) {
-      h += '<div style="display: flex; flex-direction: column; gap: 6px"><h2>Порахуйте ціну і час — без дзвінка</h2><p class="muted">' + (s.step === 5 ? 'Розрахунок готовий' : 'Крок ' + stepNo + ' з 5') + '</p><div class="progress" aria-hidden="true"><div style="width: ' + (s.step === 5 ? 90 : stepNo * 20) + '%"></div></div></div>';
+      h += '<div style="display: flex; flex-direction: column; gap: 6px"><h2>Порахуйте ціну — і побачите свій день з Timestamp</h2><p class="muted">' + (s.step === 5 ? 'Розрахунок готовий' : 'Крок ' + stepNo + ' з 5') + '</p><div class="progress" aria-hidden="true"><div style="width: ' + (s.step === 5 ? 90 : stepNo * 20) + '%"></div></div></div>';
     }
     if (s.step === 1) {
       h += '<fieldset style="border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px"><legend style="font-size: 20px; font-weight: 700; padding: 0; margin-bottom: 12px">Яке у вас авто?</legend><div class="choices">';
@@ -144,7 +144,7 @@
       h += '<form novalidate style="display: flex; flex-direction: column; gap: 10px"><h3>Куди надсилати підтвердження і фото?</h3><p style="color: #444; font-size: 15px">' + esc(c.summary) + '</p>';
       h += input('calc-name', 'name', 'Імʼя *', 'text') + input('calc-phone', 'phone', 'Телефон *', 'tel', '+49 …', 'Фото етапів надішлемо у WhatsApp на цей номер') + input('calc-email', 'email', 'Email *', 'email', 'name@mail.de');
       h += '<div class="field"><label for="calc-comment">Коментар (необовʼязково)</label><textarea id="calc-comment" data-k="comment" rows="3" placeholder="напр. подряпина на лівому крилі">' + esc(s.comment) + '</textarea></div>';
-      h += '<p class="muted" style="font-size: 14px">Надсилаючи заявку, ви погоджуєтеся з обробкою даних — <a href="#top">Datenschutz</a>.</p><button type="submit" class="btn self" style="min-height: 52px">Надіслати заявку й забронювати дату</button></form>';
+      h += '<p class="muted" style="font-size: 14px">Надсилаючи заявку, ви погоджуєтеся з обробкою даних — <a href="/datenschutz.html">Datenschutz</a>.</p><button type="submit" class="btn self" style="min-height: 52px">Надіслати заявку й забронювати дату</button></form>';
     }
     if (s.step === 7) {
       h += '<div style="display: flex; flex-direction: column; gap: 16px"><h2>Заявку отримали. Ось що буде далі</h2><p style="color: #444">' + esc(c.summary) + '</p><ol class="timeline">';
