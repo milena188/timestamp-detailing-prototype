@@ -119,3 +119,4 @@ body.ux-off .ux, body.ux-off header.top .note { display: none; }
 .car-pick .field { min-width: 0; }
 .car-pick .field select { width: 100%; min-width: 0; padding-right: 32px; }
 #calc-root fieldset { min-width: 0; }
+.cls-note { margin: 0; padding: 10px 12px; border-left: 3px solid #1f1f1f; background: #f6f6f6; }

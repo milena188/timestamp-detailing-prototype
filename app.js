@@ -2,10 +2,10 @@
   'use strict';
 
   var CLASSES = [
-    { id: 'compact', name: 'Компакт', ex: 'напр. Audi A3, BMW 1' },
-    { id: 'sedan', name: 'Седан або універсал', ex: 'напр. Audi A6, BMW 5' },
-    { id: 'suv', name: 'SUV', ex: 'напр. Audi Q7, BMW X5' },
-    { id: 'coupe', name: 'Купе або спорткар', ex: 'напр. Porsche 911' }
+    { id: 'compact', name: 'Компакт', ex: 'напр. Audi A3, BMW 1', k: 1, why: 'базова ціна' },
+    { id: 'sedan', name: 'Седан або універсал', ex: 'напр. Audi A6, BMW 5', k: 1.1, why: '+10 % до базової: більша площа лаку і салону' },
+    { id: 'suv', name: 'SUV', ex: 'напр. Audi Q7, BMW X5', k: 1.25, why: '+25 % до базової: найбільша площа і більше деталей кузова' },
+    { id: 'coupe', name: 'Купе або спорткар', ex: 'напр. Porsche 911', k: 1.2, why: '+20 % до базової: складні форми, гострі кромки, повітрозабірники' }
   ];
   var CARS = {
     'Audi': { compact: ['A1', 'A3'], sedan: ['A4', 'A5', 'A6', 'A6 e-tron', 'A7', 'A8', 'e-tron GT'], suv: ['Q2', 'Q3', 'Q4 e-tron', 'Q5', 'Q6 e-tron', 'Q7', 'Q8'], coupe: ['A5 Coupé', 'TT', 'R8'] },
@@ -16,15 +16,18 @@
     'Tesla': { sedan: ['Model 3', 'Model S'], suv: ['Model Y', 'Model X'] },
     'Volvo': { compact: ['EX30'], sedan: ['S60', 'S90', 'V60', 'V90'], suv: ['XC40', 'XC60', 'XC90', 'EX90'] },
     'Land Rover': { suv: ['Range Rover', 'Range Rover Sport', 'Range Rover Velar', 'Range Rover Evoque', 'Defender', 'Discovery'] },
+    'Lexus': { sedan: ['ES', 'IS', 'LS'], suv: ['LBX', 'UX', 'NX', 'RX', 'RZ'], coupe: ['RC', 'LC'] },
+    'Škoda': { compact: ['Fabia', 'Scala', 'Octavia'], sedan: ['Superb'], suv: ['Kamiq', 'Karoq', 'Kodiaq', 'Enyaq', 'Elroq'] },
+    'Toyota': { compact: ['Yaris', 'Corolla'], sedan: ['Camry'], suv: ['Yaris Cross', 'C-HR', 'RAV4', 'bZ4X', 'Land Cruiser'], coupe: ['GR86', 'GR Supra'] },
     'Mini': { compact: ['Cooper', 'Clubman'], suv: ['Countryman'] }
   };
   var OTHER = '__other';
-  var makesFor = function (cls) { return Object.keys(CARS).filter(function (m) { return CARS[m][cls]; }); };
+  var makesFor = function (cls) { return Object.keys(CARS).filter(function (m) { return CARS[m][cls]; }).sort(function (a, b) { return a.localeCompare(b, 'de'); }); };
   var modelsFor = function (cls, make) { return (CARS[make] && CARS[make][cls]) || []; };
   var PKG = [
-    { id: 'restore', name: 'Відновити вживане авто', price: 1070, days: '2–3 дні', d: 3, extra: 'окремо — 1 187 €' },
-    { id: 'lease', name: 'Здати лізинг або продати', price: 460, days: '≈ 1 день', d: 1, extra: 'окремо — 508 €' },
-    { id: 'protect', name: 'Захистити нове авто', price: 1970, days: '≈ 3 дні', d: 3, extra: 'окремо — 2 188 €' }
+    { id: 'restore', name: 'Відновити вживане авто', price: 1070, days: '2–3 дні', d: 3, sep: 1187 },
+    { id: 'lease', name: 'Здати лізинг або продати', price: 460, days: '≈ 1 день', d: 1, sep: 508 },
+    { id: 'protect', name: 'Захистити нове авто', price: 1970, days: '≈ 3 дні', d: 3, sep: 2188 }
   ];
   var SVC = [
     { id: 'salon', name: 'Хімчистка салону', price: 159, days: '≈ 6 годин', d: 0 },
@@ -45,6 +48,7 @@
     modelText: 'Напишіть марку і модель, напр. Jaguar F-Pace.',
     pick: 'Оберіть пакет або хоча б одну послугу.',
     date: 'Оберіть дату, коли привезете авто.',
+    time: 'Оберіть годину, о котрій привезете авто.',
     name: 'Напишіть, як до вас звертатися.',
     phone: 'Перевірте номер: потрібен код країни, напр. +49 …',
     email: 'Схоже, в адресі помилка. Приклад: name@mail.de'
@@ -54,10 +58,10 @@
 
   var root = document.getElementById('calc-root');
   var inDays = function (n) { return new Date(Date.now() + n * 864e5).toISOString().slice(0, 10); };
-  var s = { step: 1, cls: '', make: '', modelPick: '', model: '', mode: 'pkg', pkg: '', svc: {}, interior: 'mid', body: 'mid', date: '', time: 'зранку', deadline: '', name: '', phone: '', email: '', comment: '', err: {}, showSave: false, saveEmail: '', saved: false, calAdded: false };
+  var s = { step: 1, cls: '', make: '', modelPick: '', model: '', mode: 'pkg', pkg: '', svc: {}, interior: 'mid', body: 'mid', date: '', time: '', deadline: '', name: '', phone: '', email: '', comment: '', err: {}, showSave: false, saveEmail: '', saved: false, calAdded: false };
 
   var state = new URLSearchParams(location.search).get('state');
-  var filled = { cls: 'sedan', make: 'Audi', modelPick: 'A6', mode: 'pkg', pkg: 'restore', date: inDays(3) };
+  var filled = { cls: 'sedan', make: 'Audi', modelPick: 'A6', mode: 'pkg', pkg: 'restore', date: inDays(3), time: '09:00' };
   if (state === 'error') {
     Object.assign(s, filled, { step: 6, phone: '0151 234', email: 'name@mail', err: { name: MSG.name, phone: MSG.phone, email: MSG.email } });
   } else if (state === 'thanks') {
@@ -69,11 +73,16 @@
   function fmtShort(iso) { return iso ? new Date(iso + 'T12:00:00').toLocaleDateString('uk-UA', { day: 'numeric', month: 'long' }) : '[дата]'; }
   function fmtDate(iso) { return iso ? new Date(iso + 'T12:00:00').toLocaleDateString('uk-UA', { weekday: 'long', day: 'numeric', month: 'long' }) : '[дата]'; }
 
+  function clsInfo() { return CLASSES.filter(function (c) { return c.id === s.cls; })[0] || { k: 1, name: '', why: '' }; }
+  function P(n) { var k = clsInfo().k; return k === 1 ? n : Math.round(n * k / 10) * 10; }
+  var TIMES = ['08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00'];
+  function when() { return fmtDate(s.date) + (s.time ? ', о ' + s.time : ''); }
+
   function calc() {
     var pkg = PKG.filter(function (p) { return p.id === s.pkg; })[0];
     var svcs = SVC.filter(function (x) { return s.svc[x.id]; });
     var isPkg = s.mode === 'pkg';
-    var sum = isPkg ? (pkg ? pkg.price : 0) : svcs.reduce(function (a, x) { return a + x.price; }, 0);
+    var sum = isPkg ? (pkg ? P(pkg.price) : 0) : svcs.reduce(function (a, x) { return a + P(x.price); }, 0);
     var days = isPkg ? (pkg ? pkg.d : 1) : Math.max(1, svcs.reduce(function (a, x) { return a + x.d; }, 0));
     var pick = s.date ? new Date(new Date(s.date + 'T12:00:00').getTime() + (days - 1) * 864e5).toISOString().slice(0, 10) : '';
     var chosen = isPkg ? (pkg ? 'пакет «' + pkg.name + '»' : '') : svcs.map(function (x) { return x.name.toLowerCase(); }).join(', ');
@@ -82,7 +91,7 @@
     return {
       isPkg: isPkg, sum: sum, to: to, pick: pick,
       deadlineIssue: !!(s.deadline && pick && s.deadline < pick),
-      summary: [cls, carName(), chosen, sum ? 'від ' + num(sum) + ' до ' + num(to) + ' €' : '', s.date ? 'привезти ' + fmtDate(s.date) : ''].filter(Boolean).join(' · ')
+      summary: [cls, carName(), chosen, sum ? 'від ' + num(sum) + ' до ' + num(to) + ' €' : '', s.date ? 'привезти ' + when() : ''].filter(Boolean).join(' · ')
     };
   }
 
@@ -96,7 +105,7 @@
       else if (s.modelPick === OTHER && !s.model.trim()) e.model = 'Напишіть модель — як у документах на авто.';
     }
     if (step === 2 && !c.sum) e.pick = MSG.pick;
-    if (step === 4 && !s.date) e.date = MSG.date;
+    if (step === 4) { if (!s.date) e.date = MSG.date; if (!s.time) e.time = MSG.time; }
     if (step === 6) {
       if (!s.name.trim()) e.name = MSG.name;
       if (!PHONE_RE.test(s.phone.trim())) e.phone = MSG.phone;
@@ -151,9 +160,10 @@
     }
     if (s.step === 2) {
       h += '<fieldset style="border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px"><legend style="font-size: 20px; font-weight: 700; padding: 0; margin-bottom: 12px">Що зробити?</legend>';
+      h += '<p class="cls-note">Ціни для класу «' + esc(clsInfo().name) + '»: ' + esc(clsInfo().why) + '.</p>';
       h += '<div class="tabs" role="tablist"><button type="button" role="tab" data-mode="pkg" aria-selected="' + c.isPkg + '">Пакет</button><button type="button" role="tab" data-mode="svc" aria-selected="' + !c.isPkg + '">Окремі послуги</button></div><div class="choices">';
-      if (c.isPkg) PKG.forEach(function (p) { h += choice('data-pkg-pick="' + p.id + '"', s.pkg === p.id, p.name, 'від ' + num(p.price) + ' € (' + p.extra + ')', p.days); });
-      else SVC.forEach(function (x) { h += choice('data-svc-pick="' + x.id + '"', !!s.svc[x.id], x.name, (x.id === 'glass' ? '' : 'від ') + num(x.price) + ' €', x.days); });
+      if (c.isPkg) PKG.forEach(function (p) { h += choice('data-pkg-pick="' + p.id + '"', s.pkg === p.id, p.name, 'від ' + num(P(p.price)) + ' € (окремо — ' + num(P(p.sep)) + ' €)', p.days); });
+      else SVC.forEach(function (x) { h += choice('data-svc-pick="' + x.id + '"', !!s.svc[x.id], x.name, (x.id === 'glass' ? '' : 'від ') + num(P(x.price)) + ' €', x.days); });
       h += '</div>' + err('pick') + '</fieldset>';
     }
     if (s.step === 3) {
@@ -169,13 +179,14 @@
     }
     if (s.step === 4) {
       h += '<div style="display: flex; flex-direction: column; gap: 10px"><h3>Коли привезете?</h3>' + input('calc-date', 'date', 'Дата *', 'date');
-      h += '<div class="field"><label for="calc-time">Зручний час</label><select id="calc-time" data-k="time"><option value="зранку"' + (s.time === 'зранку' ? ' selected' : '') + '>Зранку</option><option value="вдень"' + (s.time === 'вдень' ? ' selected' : '') + '>Вдень</option></select></div>';
+      var tb = !!s.err.time;
+      h += '<div class="field"><label for="calc-time">Година, коли привезете *</label><select id="calc-time" data-k="time" aria-invalid="' + tb + '"' + (tb ? ' aria-describedby="err-time"' : '') + '><option value="" disabled' + (s.time ? '' : ' selected') + '>Оберіть годину</option>' + TIMES.map(function (t) { return '<option' + (s.time === t ? ' selected' : '') + '>' + t + '</option>'; }).join('') + '</select>' + err('time') + '</div>';
       h += input('calc-deadline', 'deadline', 'Авто має бути готове до… (необовʼязково)', 'date', '', 'Для лізингу чи продажу') + '</div>';
     }
     if (s.step === 5) {
-      h += '<div style="display: flex; flex-direction: column; gap: 14px"><h3>Ваш розрахунок</h3><p class="price">Від ' + num(c.sum) + ' до ' + num(c.to) + ' €</p>';
-      h += '<p>Привезти: <strong>' + esc(fmtDate(s.date) + ', ' + s.time) + '</strong> · Забрати: <strong>орієнтовно ' + esc(fmtDate(c.pick)) + '</strong></p>';
-      h += '<div class="dayprev"><strong>Ваш день з Timestamp</strong><ol><li><strong>' + esc(fmtDate(s.date) + ', ' + s.time) + '</strong> — привозите ' + esc(carName() || 'авто') + ', огляд при вас: точна ціна й година.</li><li>Під час роботи — фото кожного етапу з часом у WhatsApp.</li><li>Знайдемо щось нове — напишемо і чекатимемо вашого «так».</li><li><strong>Орієнтовно ' + esc(fmtDate(c.pick)) + '</strong> — забираєте у названу годину.</li></ol></div>';
+      h += '<div style="display: flex; flex-direction: column; gap: 14px"><h3>Ваш розрахунок</h3><p class="price">Від ' + num(c.sum) + ' до ' + num(c.to) + ' €</p><p class="muted">Клас «' + esc(clsInfo().name) + '»: ' + esc(clsInfo().why) + '.</p>';
+      h += '<p>Привезти: <strong>' + esc(when()) + '</strong> · Забрати: <strong>орієнтовно ' + esc(fmtDate(c.pick)) + '</strong></p>';
+      h += '<div class="dayprev"><strong>Ваш день з Timestamp</strong><ol><li><strong>' + esc(when()) + '</strong> — привозите ' + esc(carName() || 'авто') + ', огляд при вас: точна ціна й година.</li><li>Під час роботи — фото кожного етапу з часом у WhatsApp.</li><li>Знайдемо щось нове — напишемо і чекатимемо вашого «так».</li><li><strong>Орієнтовно ' + esc(fmtDate(c.pick)) + '</strong> — забираєте у названу годину.</li></ol></div>';
       h += '<p style="color: #444">Ціна з ПДВ. Залежить від розміру авто і стану лаку та салону. Точну ціну й годину скажемо на огляді — він входить у запис безкоштовно.</p><p style="color: #444">Запізнимося з нашої вини — −5 % за годину.</p>';
       if (c.deadlineIssue) h += '<div class="box" role="alert"><strong>До ' + esc(fmtShort(s.deadline)) + ' не встигнемо. Найближча дата готовності — ' + esc(fmtDate(c.pick)) + '. Підходить?</strong><button type="button" class="btn ghost self" data-act="accept">Так, підходить</button></div>';
       h += '<div style="display: flex; flex-wrap: wrap; gap: 10px"><button type="button" class="btn" data-act="book" style="min-height: 52px">Забронювати цю дату</button><button type="button" class="btn ghost" data-act="openSave" style="min-height: 52px">Надіслати розрахунок на email</button></div>';
@@ -194,7 +205,7 @@
     }
     if (s.step === 7) {
       h += '<div style="display: flex; flex-direction: column; gap: 16px"><h2>Заявку отримали. Ось що буде далі</h2><p style="color: #444">' + esc(c.summary) + '</p><ol class="timeline">';
-      h += '<li><strong>[Коли]</strong> — підтвердимо дату і час у WhatsApp.</li><li><strong>За день до здачі</strong> — нагадаємо і надішлемо адресу.</li><li><strong>' + esc(fmtDate(s.date) + ', ' + s.time) + '</strong> — огляд при вас: точна ціна і година.</li><li style="padding-bottom: 0"><strong>Під час роботи</strong> — фото кожного етапу з часом.</li></ol>';
+      h += '<li><strong>[Коли]</strong> — підтвердимо дату і час у WhatsApp.</li><li><strong>За день до здачі</strong> — нагадаємо і надішлемо адресу.</li><li><strong>' + esc(when()) + '</strong> — огляд при вас: точна ціна і година.</li><li style="padding-bottom: 0"><strong>Під час роботи</strong> — фото кожного етапу з часом.</li></ol>';
       h += '<div style="display: flex; flex-wrap: wrap; gap: 10px"><button type="button" class="btn" data-act="cal">Додати в календар</button><button type="button" class="btn ghost" data-act="change">Змінити дату</button></div>';
       if (s.calAdded) h += '<p role="status">Подію додано в календар (у прототипі — імітація).</p>';
       h += '</div>';
