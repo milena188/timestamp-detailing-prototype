@@ -7,6 +7,20 @@
     { id: 'suv', name: 'SUV', ex: 'напр. Audi Q7, BMW X5' },
     { id: 'coupe', name: 'Купе або спорткар', ex: 'напр. Porsche 911' }
   ];
+  var CARS = {
+    'Audi': { compact: ['A1', 'A3'], sedan: ['A4', 'A5', 'A6', 'A6 e-tron', 'A7', 'A8', 'e-tron GT'], suv: ['Q2', 'Q3', 'Q4 e-tron', 'Q5', 'Q6 e-tron', 'Q7', 'Q8'], coupe: ['A5 Coupé', 'TT', 'R8'] },
+    'BMW': { compact: ['1er', '2er Gran Coupé', 'i3'], sedan: ['3er', '5er', '7er', 'i4', 'i5', 'i7'], suv: ['X1', 'X2', 'X3', 'X5', 'X6', 'X7', 'iX', 'iX3'], coupe: ['2er Coupé', '4er Coupé', '8er', 'M2', 'M4', 'Z4'] },
+    'Mercedes-Benz': { compact: ['A-Klasse', 'B-Klasse', 'CLA'], sedan: ['C-Klasse', 'E-Klasse', 'S-Klasse', 'EQE', 'EQS'], suv: ['GLA', 'GLB', 'GLC', 'GLE', 'GLS', 'G-Klasse', 'EQE SUV', 'EQS SUV'], coupe: ['CLE Coupé', 'AMG GT', 'SL'] },
+    'Porsche': { sedan: ['Panamera', 'Taycan'], suv: ['Macan', 'Cayenne'], coupe: ['911', '718 Cayman', '718 Boxster'] },
+    'Volkswagen': { compact: ['Polo', 'Golf', 'ID.3'], sedan: ['Passat', 'Arteon', 'ID.7'], suv: ['T-Roc', 'Tiguan', 'Touareg', 'ID.4'] },
+    'Tesla': { sedan: ['Model 3', 'Model S'], suv: ['Model Y', 'Model X'] },
+    'Volvo': { compact: ['EX30'], sedan: ['S60', 'S90', 'V60', 'V90'], suv: ['XC40', 'XC60', 'XC90', 'EX90'] },
+    'Land Rover': { suv: ['Range Rover', 'Range Rover Sport', 'Range Rover Velar', 'Range Rover Evoque', 'Defender', 'Discovery'] },
+    'Mini': { compact: ['Cooper', 'Clubman'], suv: ['Countryman'] }
+  };
+  var OTHER = '__other';
+  var makesFor = function (cls) { return Object.keys(CARS).filter(function (m) { return CARS[m][cls]; }); };
+  var modelsFor = function (cls, make) { return (CARS[make] && CARS[make][cls]) || []; };
   var PKG = [
     { id: 'restore', name: 'Відновити вживане авто', price: 1070, days: '2–3 дні', d: 3, extra: 'окремо — 1 187 €' },
     { id: 'lease', name: 'Здати лізинг або продати', price: 460, days: '≈ 1 день', d: 1, extra: 'окремо — 508 €' },
@@ -26,7 +40,9 @@
   };
   var MSG = {
     cls: 'Оберіть клас авто.',
-    model: 'Вкажіть марку і модель — від них залежить ціна.',
+    make: 'Оберіть марку — або «Немає в списку».',
+    model: 'Оберіть модель — або «Немає в списку».',
+    modelText: 'Напишіть марку і модель, напр. Jaguar F-Pace.',
     pick: 'Оберіть пакет або хоча б одну послугу.',
     date: 'Оберіть дату, коли привезете авто.',
     name: 'Напишіть, як до вас звертатися.',
@@ -38,10 +54,10 @@
 
   var root = document.getElementById('calc-root');
   var inDays = function (n) { return new Date(Date.now() + n * 864e5).toISOString().slice(0, 10); };
-  var s = { step: 1, cls: '', model: '', mode: 'pkg', pkg: '', svc: {}, interior: 'mid', body: 'mid', date: '', time: 'зранку', deadline: '', name: '', phone: '', email: '', comment: '', err: {}, showSave: false, saveEmail: '', saved: false, calAdded: false };
+  var s = { step: 1, cls: '', make: '', modelPick: '', model: '', mode: 'pkg', pkg: '', svc: {}, interior: 'mid', body: 'mid', date: '', time: 'зранку', deadline: '', name: '', phone: '', email: '', comment: '', err: {}, showSave: false, saveEmail: '', saved: false, calAdded: false };
 
   var state = new URLSearchParams(location.search).get('state');
-  var filled = { cls: 'sedan', model: 'Audi A6', mode: 'pkg', pkg: 'restore', date: inDays(3) };
+  var filled = { cls: 'sedan', make: 'Audi', modelPick: 'A6', mode: 'pkg', pkg: 'restore', date: inDays(3) };
   if (state === 'error') {
     Object.assign(s, filled, { step: 6, phone: '0151 234', email: 'name@mail', err: { name: MSG.name, phone: MSG.phone, email: MSG.email } });
   } else if (state === 'thanks') {
@@ -66,13 +82,19 @@
     return {
       isPkg: isPkg, sum: sum, to: to, pick: pick,
       deadlineIssue: !!(s.deadline && pick && s.deadline < pick),
-      summary: [cls, s.model, chosen, sum ? 'від ' + num(sum) + ' до ' + num(to) + ' €' : '', s.date ? 'привезти ' + fmtDate(s.date) : ''].filter(Boolean).join(' · ')
+      summary: [cls, carName(), chosen, sum ? 'від ' + num(sum) + ' до ' + num(to) + ' €' : '', s.date ? 'привезти ' + fmtDate(s.date) : ''].filter(Boolean).join(' · ')
     };
   }
 
   function validate(step) {
     var e = {}, c = calc();
-    if (step === 1) { if (!s.cls) e.cls = MSG.cls; if (!s.model.trim()) e.model = MSG.model; }
+    if (step === 1) {
+      if (!s.cls) e.cls = MSG.cls;
+      else if (!s.make) e.make = MSG.make;
+      else if (s.make === OTHER) { if (!s.model.trim()) e.model = MSG.modelText; }
+      else if (!s.modelPick) e.model = MSG.model;
+      else if (s.modelPick === OTHER && !s.model.trim()) e.model = 'Напишіть модель — як у документах на авто.';
+    }
     if (step === 2 && !c.sum) e.pick = MSG.pick;
     if (step === 4 && !s.date) e.date = MSG.date;
     if (step === 6) {
@@ -92,6 +114,21 @@
     return '<div class="field"><label for="' + id + '">' + label + '</label><input id="' + id + '" data-k="' + key + '" type="' + (type || 'text') + '" value="' + esc(s[key]) + '"' + (ph ? ' placeholder="' + esc(ph) + '"' : '') + ' aria-invalid="' + bad + '"' + (bad ? ' aria-describedby="err-' + key + '"' : '') + '>' + (hint ? '<span class="muted" style="font-size: 14px">' + hint + '</span>' : '') + err(key) + '</div>';
   }
 
+  function carName() {
+    if (!s.make) return '';
+    if (s.make === OTHER) return s.model.trim();
+    if (s.modelPick === OTHER) return (s.make + ' ' + s.model.trim()).trim();
+    return s.modelPick ? s.make + ' ' + s.modelPick : s.make;
+  }
+  function select(id, key, label, list, ph, otherLabel) {
+    var bad = !!s.err[key === 'make' ? 'make' : 'model'];
+    var ek = key === 'make' ? 'make' : 'model';
+    var h = '<div class="field"><label for="' + id + '">' + label + '</label><select id="' + id + '" data-k="' + key + '" aria-invalid="' + bad + '"' + (bad ? ' aria-describedby="err-' + ek + '"' : '') + '><option value=""' + (s[key] ? '' : ' selected') + ' disabled>' + ph + '</option>';
+    list.forEach(function (v) { h += '<option' + (s[key] === v ? ' selected' : '') + '>' + esc(v) + '</option>'; });
+    h += '<option value="' + OTHER + '"' + (s[key] === OTHER ? ' selected' : '') + '>' + otherLabel + '</option></select>' + (key === 'make' ? err('make') : '') + '</div>';
+    return h;
+  }
+
   function render() {
     var c = calc(), h = '';
     var stepNo = s.step === 6 ? 5 : Math.min(s.step, 4);
@@ -101,7 +138,16 @@
     if (s.step === 1) {
       h += '<fieldset style="border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px"><legend style="font-size: 20px; font-weight: 700; padding: 0; margin-bottom: 12px">Яке у вас авто?</legend><div class="choices">';
       CLASSES.forEach(function (x) { h += choice('data-cls="' + x.id + '"', s.cls === x.id, x.name, '', x.ex); });
-      h += '</div>' + err('cls') + input('calc-model', 'model', 'Марка і модель *', 'text', 'напр. Audi A6') + '</fieldset>';
+      h += '</div>' + err('cls');
+      if (s.cls) {
+        h += '<div class="car-pick">' + select('calc-make', 'make', 'Марка *', makesFor(s.cls), 'Оберіть марку', 'Іншої марки немає в списку');
+        if (s.make && s.make !== OTHER) h += select('calc-modelpick', 'modelPick', 'Модель *', modelsFor(s.cls, s.make), 'Оберіть модель', 'Моєї моделі немає в списку');
+        h += '</div>';
+        if (s.make === OTHER) h += input('calc-model', 'model', 'Марка і модель *', 'text', 'напр. Jaguar F-Pace');
+        else if (s.modelPick === OTHER) h += input('calc-model', 'model', 'Модель *', 'text', 'як у документах на авто');
+        else if (s.make && s.modelPick === '') h += err('model');
+      }
+      h += '</fieldset>';
     }
     if (s.step === 2) {
       h += '<fieldset style="border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px"><legend style="font-size: 20px; font-weight: 700; padding: 0; margin-bottom: 12px">Що зробити?</legend>';
@@ -129,7 +175,7 @@
     if (s.step === 5) {
       h += '<div style="display: flex; flex-direction: column; gap: 14px"><h3>Ваш розрахунок</h3><p class="price">Від ' + num(c.sum) + ' до ' + num(c.to) + ' €</p>';
       h += '<p>Привезти: <strong>' + esc(fmtDate(s.date) + ', ' + s.time) + '</strong> · Забрати: <strong>орієнтовно ' + esc(fmtDate(c.pick)) + '</strong></p>';
-      h += '<div class="dayprev"><strong>Ваш день з Timestamp</strong><ol><li><strong>' + esc(fmtDate(s.date) + ', ' + s.time) + '</strong> — привозите ' + esc(s.model || 'авто') + ', огляд при вас: точна ціна й година.</li><li>Під час роботи — фото кожного етапу з часом у WhatsApp.</li><li>Знайдемо щось нове — напишемо і чекатимемо вашого «так».</li><li><strong>Орієнтовно ' + esc(fmtDate(c.pick)) + '</strong> — забираєте у названу годину.</li></ol></div>';
+      h += '<div class="dayprev"><strong>Ваш день з Timestamp</strong><ol><li><strong>' + esc(fmtDate(s.date) + ', ' + s.time) + '</strong> — привозите ' + esc(carName() || 'авто') + ', огляд при вас: точна ціна й година.</li><li>Під час роботи — фото кожного етапу з часом у WhatsApp.</li><li>Знайдемо щось нове — напишемо і чекатимемо вашого «так».</li><li><strong>Орієнтовно ' + esc(fmtDate(c.pick)) + '</strong> — забираєте у названу годину.</li></ol></div>';
       h += '<p style="color: #444">Ціна з ПДВ. Залежить від розміру авто і стану лаку та салону. Точну ціну й годину скажемо на огляді — він входить у запис безкоштовно.</p><p style="color: #444">Запізнимося з нашої вини — −5 % за годину.</p>';
       if (c.deadlineIssue) h += '<div class="box" role="alert"><strong>До ' + esc(fmtShort(s.deadline)) + ' не встигнемо. Найближча дата готовності — ' + esc(fmtDate(c.pick)) + '. Підходить?</strong><button type="button" class="btn ghost self" data-act="accept">Так, підходить</button></div>';
       h += '<div style="display: flex; flex-wrap: wrap; gap: 10px"><button type="button" class="btn" data-act="book" style="min-height: 52px">Забронювати цю дату</button><button type="button" class="btn ghost" data-act="openSave" style="min-height: 52px">Надіслати розрахунок на email</button></div>';
@@ -167,13 +213,13 @@
   }
 
   root.addEventListener('input', function (ev) { var k = ev.target.getAttribute('data-k'); if (k) s[k] = ev.target.value; });
-  root.addEventListener('change', function (ev) { var k = ev.target.getAttribute('data-k'); if (k) { s[k] = ev.target.value; if (k === 'time') render(); } });
+  root.addEventListener('change', function (ev) { var k = ev.target.getAttribute('data-k'); if (k) { s[k] = ev.target.value; if (k === 'make') { s.modelPick = ''; s.model = ''; s.err = {}; render(); } else if (k === 'modelPick') { s.model = ''; s.err = {}; render(); } else if (k === 'time') render(); } });
   root.addEventListener('submit', function (ev) { ev.preventDefault(); go(7); });
   root.addEventListener('click', function (ev) {
     var b = ev.target.closest('button');
     if (!b) return;
     var d = b.dataset;
-    if (d.cls) { s.cls = d.cls; render(); }
+    if (d.cls) { s.cls = d.cls; if (s.make && s.make !== OTHER && !CARS[s.make][s.cls]) { s.make = ''; s.modelPick = ''; } else if (s.modelPick && s.modelPick !== OTHER && modelsFor(s.cls, s.make).indexOf(s.modelPick) < 0) s.modelPick = ''; s.err = {}; render(); }
     else if (d.mode) { s.mode = d.mode; render(); }
     else if (d.pkgPick) { s.pkg = d.pkgPick; render(); }
     else if (d.svcPick) { s.svc[d.svcPick] = !s.svc[d.svcPick]; render(); }
