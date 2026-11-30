@@ -75,7 +75,7 @@
 
   function clsInfo() { return CLASSES.filter(function (c) { return c.id === s.cls; })[0] || { k: 1, name: '', why: '' }; }
   function P(n) { var k = clsInfo().k; return k === 1 ? n : Math.round(n * k / 10) * 10; }
-  var TIMES = ['08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00'];
+  var TIMES = ['09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00'];
   function when() { return fmtDate(s.date) + (s.time ? ', о ' + s.time : ''); }
 
   function calc() {
@@ -84,7 +84,10 @@
     var isPkg = s.mode === 'pkg';
     var sum = isPkg ? (pkg ? P(pkg.price) : 0) : svcs.reduce(function (a, x) { return a + P(x.price); }, 0);
     var days = isPkg ? (pkg ? pkg.d : 1) : Math.max(1, svcs.reduce(function (a, x) { return a + x.d; }, 0));
-    var pick = s.date ? new Date(new Date(s.date + 'T12:00:00').getTime() + (days - 1) * 864e5).toISOString().slice(0, 10) : '';
+    // студія 09:00–19:00: робота «в межах дня» (≈6 год) встигає, якщо привезли до 13:00; на 1+ день — якщо до 10:00
+    var short = !isPkg && svcs.length && svcs.every(function (x) { return x.d === 0; });
+    var late = s.time && parseInt(s.time, 10) > (short ? 13 : 10) ? 1 : 0;
+    var pick = s.date ? new Date(new Date(s.date + 'T12:00:00').getTime() + (days - 1 + late) * 864e5).toISOString().slice(0, 10) : '';
     var chosen = isPkg ? (pkg ? 'пакет «' + pkg.name + '»' : '') : svcs.map(function (x) { return x.name.toLowerCase(); }).join(', ');
     var cls = (CLASSES.filter(function (c) { return c.id === s.cls; })[0] || {}).name || '';
     var to = Math.round(sum * 1.3 / 10) * 10;
