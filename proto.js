@@ -4,7 +4,7 @@
   var btn = document.querySelector('.pb-toggle');
   function apply(on) {
     document.body.classList.toggle('ux-off', !on);
-    if (btn) { btn.setAttribute('aria-pressed', String(on)); btn.textContent = on ? 'UX-мета: показано' : 'UX-мета: сховано'; }
+    if (btn) { btn.setAttribute('aria-pressed', String(on)); btn.textContent = on ? 'UX notes: on' : 'UX notes: off'; }
   }
   // ?test — чистий вигляд для тесту на людях: без панелі куратора і без UX-міток
   if (/[?&]test\b/.test(location.search)) {

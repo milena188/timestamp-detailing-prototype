@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timestamp Detailing · сірий прототип</title>
+<meta name="description" content="Сірий UX-прототип лендингу детейлінг-студії Timestamp Detailing (Starnberg). Диплом DMD.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="proto-bar" role="region" aria-label="Панель прототипу">
+  <span class="pb-name">Прототип · для куратора</span>
+  <button type="button" class="pb-toggle" aria-pressed="true">UX-мета: показано</button>
+  <nav aria-label="Сторінки прототипу">
+    <a href="/ua/">Головна</a>
+    <a href="/ua/?state=error#calc">Стан помилки</a>
+    <a href="/ua/?state=thanks#calc">«Дякуємо»</a>
+    <a href="/404.html">404</a>
+    <a href="/impressum.html">Impressum</a>
+    <a href="/datenschutz.html">Datenschutz</a>
+    <a href="/">EN</a>
+  </nav>
+</div>
+
+<header class="top">
+  <div class="bar">
+    <a href="#top" class="logo">Timestamp Detailing</a>
+    <nav aria-label="Розділи">
+      <a href="#how">Як працюємо</a>
+      <a href="#services">Послуги</a>
+      <a href="#packages">Пакети</a>
+      <a href="#guarantee">Гарантія</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a href="#calc" class="btn cta">Порахувати ціну й годину</a>
+  </div>
+  <div class="note"><span class="ux">UX-мета: кнопка в калькулятор видна завжди, з будь-якого місця сторінки</span></div>
+</header>
+
+<main>
+<section id="top" style="border-top: 0; padding-top: 48px">
+  <div class="wrap">
+    <span class="ux">UX-мета: за 5 секунд — що це, для якого авто і що робити далі (шляхи А2, Б2, В2)</span>
+    <div class="hero">
+      <div class="text">
+        <p class="eyebrow">Ціна й година — ще до запису</p>
+        <h1>Блиск, який видно. Година, яку тримаємо</h1>
+        <p style="font-size: 19px; color: #444">Детейлінг у Starnberg: хімчистка, полірування, кераміка, плівка. Під час роботи — фото кожного етапу з часом.</p>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px">
+          <a href="#calc" class="btn" style="min-height: 52px">Порахувати ціну й годину</a>
+          <span class="muted">Без дзвінка</span>
+        </div>
+        <a href="#calc" data-deadline>Здаєте лізинг чи продаєте авто? Вкажіть дату →</a>
+      </div>
+      <div class="ph hero-photo">
+        <span>[фото / анімація: дороге авто хорошого класу, реальна зйомка; камера переходить від авто зовні до салону всередині]</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how" class="alt">
+  <div class="wrap">
+    <span class="ux">UX-мета: «зачепити» — показати один реальний день з Timestamp: людина бачить роботу над авто, а не обіцянку (цитати 7, 14)</span>
+    <h2>Ви не дзвоните — ми пишемо першими</h2>
+    <p class="lead">Ваш день з Timestamp — приклад: Audi A6, пакет «Здати лізинг або продати».</p>
+    <div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
+      <ol class="day" aria-label="Один день з Timestamp, приклад"><li><strong class="t">09:00</strong><p class="tt">Привезли авто</p><p class="muted">Огляд при вас: точна ціна й година — 18:00.</p></li><li><strong class="t">10:15</strong><p class="tt">Хімчистка салону</p><p class="muted">Фото «до» і «в процесі» — у WhatsApp.</p></li><li><strong class="t">13:40</strong><p class="tt">Знайшли пляму, глибшу, ніж було видно</p><p class="muted">Пишемо з фото й варіантами. Ви обираєте забрати о 18:00, як домовлялися.</p></li><li><strong class="t">14:20</strong><p class="tt">Полірування завершили</p><p class="muted">Фото лаку після — у WhatsApp.</p></li><li><strong class="t">17:10</strong><p class="tt">Фотозвіт стану готовий</p><p class="muted">Усі фото з часом — залишаються у вас. Знадобляться покупцю чи лізинговій компанії.</p></li><li><strong class="t">18:00</strong><p class="tt">Забираєте вчасно</p><p class="muted">Запізнилися б з нашої вини — мінус 5 % за кожну годину.</p></li></ol>
+      <div class="phone" aria-label="Приклад повідомлень у WhatsApp">
+        <span class="muted" style="font-size: 13px; text-align: center">WhatsApp · Timestamp Detailing (приклад)</span>
+        <div class="msg"><div class="ph" style="height: 90px; margin-bottom: 8px; font-size: 12px; border: 0">[фото після полірування]</div>Полірування завершили о 14:20 — фото нижче. Авто буде готове о 18:00. Вам так зручно забрати?</div>
+        <div class="msg">На задньому сидінні пляма глибша, ніж було видно на огляді. Ще один прохід чищення — і авто буде готове о 19:00, а не о 18:00. Вам так зручно?
+          <div class="opts"><span>Так, о 19:00</span><span>Забрати о 18:00 без проходу</span><span>Інший день</span></div></div>
+        <div class="msg">Авто готове. Фотозвіт стану — у вкладенні: знадобиться для лізингової компанії. Чекаємо вас.</div>
+      </div>
+    </div>
+    <a href="#calc" class="btn self">Порахувати свій день і ціну</a>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="ux">UX-мета: «зачепити» результатом — людина сама тягне повзунок і бачить різницю на авто, як у неї (цитати 10, 13)</span>
+    <h2>До і після — на авто, як ваше</h2>
+    <p class="lead">Потягніть повзунок. Під кожним фото — модель, послуги і скільки тривала робота.</p>
+    <div class="ba" style="--pos: 50%">
+      <div class="after">[фото після]</div>
+      <div class="before"><div>[фото до]</div></div>
+      <span class="knob" aria-hidden="true">↔</span>
+      <span class="lbl l">до</span><span class="lbl r">після</span>
+      <input type="range" min="0" max="100" value="50" aria-label="Порівняти до і після">
+    </div>
+    <p style="color: #444"><strong>Audi A6 C7</strong> · хімчистка, полірування у 2 кроки, кераміка · 2–3 дні <span class="tag" style="display: inline-block; margin-left: 6px">приклад</span></p>
+    <a href="#calc" class="btn self">Порахувати для свого авто</a>
+  </div>
+</section>
+
+<section id="services" class="alt">
+  <div class="wrap">
+    <span class="ux">UX-мета: допомогти обрати — чесно, але як пораду з наступним кроком, а не відмову (цитати 11, 15)</span>
+    <h2>Що потрібно вашому авто і як обрати?</h2>
+    <p class="lead">Ціни «від» — для компактних авто. Седан чи універсал +10 %, купе чи спорткар +20 %, SUV +25 %: більше площі й деталей. Калькулятор рахує під ваш клас.</p>
+    <div class="grid">
+      <article class="card"><div class="ph" style="height: 120px">[фото: салон]</div><h3>Хімчистка салону</h3><p><strong>від 159 €</strong></p><p class="muted">≈ 6 годин</p><p><strong>Найкраще для:</strong> сидіння, килими, пластик, шкіра, запах.</p><p><strong>Якщо потрібно більше:</strong> шкіра протерта чи порвана — на огляді скажемо, що з цим можна зробити.</p><a href="#calc" class="btn ghost" data-svc="salon" style="margin-top: auto">Порахувати з цією послугою</a></article>
+      <article class="card"><div class="ph" style="height: 120px">[фото: лак до і після]</div><h3>Полірування</h3><p><strong>1 крок від 349 € · корекція у 2 кроки від 629 €</strong></p><p class="muted">≈ 1 день · ≈ 2 дні</p><p><strong>Найкраще для:</strong> павутинка, голограми, дрібні подряпини — лак знову блищить.</p><p><strong>Якщо потрібно більше:</strong> подряпину, яку відчуваєте нігтем, прибере фарбування — скажемо ще на огляді.</p><a href="#calc" class="btn ghost" data-svc="pol1" style="margin-top: auto">Порахувати з цією послугою</a></article>
+      <article class="card"><div class="ph" style="height: 120px">[фото: вода на лаку]</div><h3>Кераміка</h3><p><strong>від 399 €</strong></p><p class="muted">≈ 2 дні</p><p><strong>Найкраще для:</strong> глибокий блиск, вода й бруд скочуються, авто легше мити.</p><p><strong>Якщо потрібно більше:</strong> від сколів захистить плівка — разом у пакеті «Захистити нове авто».</p><a href="#calc" class="btn ghost" data-svc="cer" style="margin-top: auto">Порахувати з цією послугою</a></article>
+      <article class="card"><div class="ph" style="height: 120px">[фото: край плівки крупно]</div><h3>Плівка</h3><p><strong>перед від 1 700 €</strong></p><p class="muted">1–2 дні</p><p><strong>Найкраще для:</strong> захист від сколів камінням і дрібних подряпин.</p><p><strong>Хто відповідає:</strong> за пожовтіння — виробник плівки, за край, що відійшов, — ми.</p><a href="#calc" class="btn ghost" data-svc="film" style="margin-top: auto">Порахувати з цією послугою</a></article>
+    </div>
+    <p style="color: #444">Додатково: покриття скла — 89 €. Ціни з ПДВ. Точна ціна — після огляду в день здачі.</p>
+  </div>
+</section>
+
+<section id="packages">
+  <div class="wrap">
+    <span class="ux">UX-мета: людина впізнає свою ситуацію і бачить ціну пакета без форми</span>
+    <h2>Оберіть свою ситуацію — решту зберемо ми</h2>
+    <p class="lead">Пакет на 10 % дешевший, ніж ті самі послуги окремо.</p>
+    <div class="grid">
+      <article class="card" style="border-color: #8a8a8a"><h3 style="font-size: 22px">Відновити вживане авто</h3><p style="font-size: 24px; font-weight: 700">від 1 070 €</p><p class="muted">окремо — 1 187 € · 2–3 дні</p><p>Хімчистка + полірування у 2 кроки + кераміка.</p><p style="color: #444">Для авто, яке кілька років їздило без догляду.</p><a href="#calc" class="btn" data-pkg="restore" style="margin-top: auto">Порахувати цей пакет</a></article>
+      <article class="card" style="border-color: #8a8a8a"><h3 style="font-size: 22px">Здати лізинг або продати</h3><p style="font-size: 24px; font-weight: 700">від 460 €</p><p class="muted">окремо — 508 € · ≈ 1 день</p><p>Хімчистка + полірування в 1 крок + фотозвіт стану.</p><p style="color: #444">Вкажіть дату, до якої авто має бути готове.</p><a href="#calc" class="btn" data-pkg="lease" style="margin-top: auto">Порахувати цей пакет</a></article>
+      <article class="card" style="border-color: #8a8a8a"><h3 style="font-size: 22px">Захистити нове авто</h3><p style="font-size: 24px; font-weight: 700">від 1 970 €</p><p class="muted">окремо — 2 188 € · ≈ 3 дні</p><p>Плівка на перед + кераміка + покриття скла.</p><p style="color: #444">Плівка бере на себе сколи, кераміка — бруд і воду.</p><a href="#calc" class="btn" data-pkg="protect" style="margin-top: auto">Порахувати цей пакет</a></article>
+    </div>
+  </div>
+</section>
+
+<section id="guarantee" class="alt">
+  <div class="wrap">
+    <span class="ux">UX-мета: закрити страх сегмента 3 «не встигнуть до дати» (цитата 9)</span>
+    <h2>Ваш час коштує грошей. Наш — теж</h2>
+    <p class="lead">Не встигли до години, яку назвали після огляду, — мінус 5 % з рахунку за кожну годину запізнення.</p>
+    <div class="grid">
+      <div class="card"><span><strong style="display: block; margin-bottom: 6px">Умови</strong>Діє на годину, яку ми назвали після огляду. Знижка — з цього ж рахунку. Не діє, якщо час зсунула додаткова робота, яку ви погодили.</span></div>
+      <div class="card"><span><strong style="display: block; margin-bottom: 6px">Після роботи</strong>Фотозвіт з усіма етапами й часом залишається у вас. Через 2–3 тижні — безкоштовний повторний огляд.</span></div>
+      <div class="card"><span><strong style="display: block; margin-bottom: 6px">Хто за що відповідає</strong>За роботу — ми (напр., відійшов край плівки чи пошкодили лак під час роботи). За матеріал — виробник плівки (напр., пожовтіння).</span></div>
+    </div>
+    <a href="#calc" class="btn self">Порахувати ціну й годину</a>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="wrap">
+    <span class="ux">UX-мета: підтвердити довіру, не виводячи людину з сайту (шляхи Б1, В3)</span>
+    <h2>Що пишуть клієнти в Google</h2>
+    <p style="color: #444">[рейтинг] з [N] відгуків у Google · <a href="#reviews">Читати всі →</a></p>
+    <div class="grid">
+      <figure class="card" style="margin: 0"><span class="tag">приклад</span><blockquote style="margin: 0; color: #444">[текст відгуку з Google]</blockquote><figcaption class="muted" style="font-size: 14px">[Імʼя] · [авто] · [дата]</figcaption></figure>
+      <figure class="card" style="margin: 0"><span class="tag">приклад</span><blockquote style="margin: 0; color: #444">[текст відгуку з Google]</blockquote><figcaption class="muted" style="font-size: 14px">[Імʼя] · [авто] · [дата]</figcaption></figure>
+      <figure class="card" style="margin: 0"><span class="tag">приклад</span><blockquote style="margin: 0; color: #444">[текст відгуку з Google]</blockquote><figcaption class="muted" style="font-size: 14px">[Імʼя] · [авто] · [дата]</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="alt">
+  <div class="wrap narrow" style="gap: 16px">
+    <span class="ux">UX-мета: відповісти на «а що, якщо…» до запису</span>
+    <h2 style="margin-bottom: 8px">Питання до запису</h2>
+    <details><summary>Я з Мюнхена — як бути без авто весь день?</summary><p>Дамо підмінне авто на час роботи. Позначте це в заявці — підтвердимо разом з датою.</p></details>
+    <details><summary>Скільки часу авто буде у вас?</summary><p>Залежить від послуг: хімчистка — ≈6 годин, полірування — 1–2 дні, кераміка — ≈2 дні, плівка на перед — 1–2 дні. Точну годину, коли заберете, називаємо на огляді — і тримаємо її: запізнимося з нашої вини — мінус 5 % за кожну годину.</p></details>
+    <details><summary>Що, якщо на огляді ціна вийде вищою за розрахунок?</summary><p>Пояснимо чому. Ви обираєте: залишити авто за новою ціною або зробити роботу в межах суми — без однієї з послуг.</p></details>
+    <details><summary>Ціна може змінитися під час роботи?</summary><p>Лише після вашого «так». Якщо знайдемо щось нове, надішлемо фото, причину й суму. Без вашої згоди не робимо.</p></details>
+    <details><summary>Огляд платний?</summary><p>Ні. Огляд у день здачі входить у запис. Відмовилися від роботи — нічого не платите.</p></details>
+    <details><summary>Кераміка чи плівка?</summary><p>Кераміка — блиск і легке миття, але від сколів не захищає. Плівка захищає від сколів і дрібних подряпин. Обидві разом — пакет «Захистити нове авто».</p></details>
+    <details><summary>Чому не всі подряпини зникнуть після полірування?</summary><p>Полірування знімає тонкий верхній шар лаку. Подряпина, яку відчуваєте нігтем, глибша за нього: її прибере лише фарбування. Про це скажемо ще на огляді.</p></details>
+  </div>
+</section>
+
+<section id="calc">
+  <div class="wrap narrow" style="gap: 16px">
+    <span class="ux">UX-мета: головна дія — ціна, дата й заявка з маркою авто, без дзвінка</span>
+    <div id="calc-root" class="calc" aria-live="polite"></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap" style="gap: 16px">
+    <span class="ux">UX-мета: як доїхати; Impressum і Datenschutz — обовʼязкові в Німеччині</span>
+    <div style="display: flex; flex-wrap: wrap; gap: 32px">
+      <div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 10px">
+        <h2 style="font-size: 28px">Starnberg, 25 км від Мюнхена</h2>
+        <p style="color: #444">[Адреса] · Пн–Сб 09:00–19:00</p>
+        <p><a href="#top">WhatsApp</a> · <a href="#top">Instagram</a> · <a href="#reviews">Відгуки в Google</a></p>
+        <a href="#top" class="btn ghost self" style="min-height: 44px">Прокласти маршрут</a>
+      </div>
+      <div class="ph" style="flex: 1 1 320px; min-height: 200px; background: #d8d8d8">[мапа]</div>
+    </div>
+    <p style="font-size: 14px; color: #444"><a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a> · © Timestamp Detailing</p>
+    <p style="font-size: 14px; color: #444">Стани для перегляду: <a href="?state=error#calc">помилка у формі</a> · <a href="?state=thanks#calc">екран «Дякуємо»</a> · <a href="./#calc">з початку</a></p>
+  </div>
+</footer>
+
+<div class="sticky-cta"><a href="#calc" class="btn">Порахувати ціну й годину</a></div>
+
+<script src="proto.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
