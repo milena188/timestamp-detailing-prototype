@@ -214,7 +214,7 @@
       h += '</div>';
     }
     if (s.step <= 6) {
-      h += '<div class="nav">' + (s.step > 1 ? '<button type="button" class="btn ghost" data-act="back">← Назад</button>' : '') + (s.step <= 4 ? '<button type="button" class="btn next" data-act="next">' + (s.step === 4 ? 'Показати ціну й час' : 'Далі') + '</button>' : '') + '</div>';
+      h += '<div class="nav">' + (s.step > 1 ? '<button type="button" class="btn ghost" data-act="back">← Назад</button>' : '') + (s.step <= 4 ? '<button type="button" class="btn next" data-act="next">' + (s.step === 4 ? 'Показати ціну й годину' : 'Далі') + '</button>' : '') + '</div>';
     }
     root.innerHTML = h;
   }
