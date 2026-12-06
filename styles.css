@@ -134,3 +134,6 @@ body.ux-off .ux, body.ux-off header.top .note { display: none; }
 .modal-x { position: absolute; top: 8px; right: 8px; width: 44px; height: 44px; border: 0; background: none; font-size: 28px; cursor: pointer; }
 
 .proto-bar .pb-lang { padding: 4px 10px; border: 1px solid #fff; border-radius: 4px; }
+
+header.top .btn.cta { background: none; border: 0; padding: 0; min-height: 44px; color: #1f1f1f; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; }
+header.top .btn.cta:hover { text-decoration-thickness: 3px; }
