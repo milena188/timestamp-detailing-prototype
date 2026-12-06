@@ -57,8 +57,9 @@
   var PHONE_RE = /^\+\d[\d\s]{6,}$/;
 
   var root = document.getElementById('calc-root');
-  var inDays = function (n) { return new Date(Date.now() + n * 864e5).toISOString().slice(0, 10); };
-  var s = { step: 1, cls: '', make: '', modelPick: '', model: '', mode: 'pkg', pkg: '', svc: {}, interior: 'mid', body: 'mid', date: '', time: '', deadline: '', name: '', phone: '', email: '', comment: '', err: {}, showSave: false, saveEmail: '', saved: false, calAdded: false };
+  var inDays = function (n) { var d = new Date(Date.now() + n * 864e5); if (d.getDay() === 0) d = new Date(d.getTime() + 864e5); return d.toISOString().slice(0, 10); };
+  var isSunday = function (iso) { return new Date(iso + 'T12:00:00').getDay() === 0; };
+  var s = { step: 1, cls: '', make: '', modelPick: '', model: '', mode: 'pkg', pkg: '', svc: {}, interior: 'mid', body: 'mid', date: '', time: '', deadline: '', name: '', phone: '', email: '', comment: '', loaner: false, err: {}, showSave: false, saveEmail: '', saved: false, calAdded: false };
 
   var state = new URLSearchParams(location.search).get('state');
   var filled = { cls: 'sedan', make: 'Audi', modelPick: 'A6', mode: 'pkg', pkg: 'restore', date: inDays(3), time: '09:00' };
@@ -88,13 +89,14 @@
     var short = !isPkg && svcs.length && svcs.every(function (x) { return x.d === 0; });
     var late = s.time && parseInt(s.time, 10) > (short ? 13 : 10) ? 1 : 0;
     var pick = s.date ? new Date(new Date(s.date + 'T12:00:00').getTime() + (days - 1 + late) * 864e5).toISOString().slice(0, 10) : '';
+    if (pick && isSunday(pick)) pick = new Date(new Date(pick + 'T12:00:00').getTime() + 864e5).toISOString().slice(0, 10); // неділя — вихідний
     var chosen = isPkg ? (pkg ? 'пакет «' + pkg.name + '»' : '') : svcs.map(function (x) { return x.name.toLowerCase(); }).join(', ');
     var cls = (CLASSES.filter(function (c) { return c.id === s.cls; })[0] || {}).name || '';
     var to = Math.round(sum * 1.3 / 10) * 10;
     return {
       isPkg: isPkg, sum: sum, to: to, pick: pick,
       deadlineIssue: !!(s.deadline && pick && s.deadline < pick),
-      summary: [cls, carName(), chosen, sum ? 'від ' + num(sum) + ' до ' + num(to) + ' €' : '', s.date ? 'привезти ' + when() : ''].filter(Boolean).join(' · ')
+      summary: [cls, carName(), chosen, sum ? 'від ' + num(sum) + ' до ' + num(to) + ' €' : '', s.date ? 'привезти ' + when() : '', s.loaner ? 'підмінне авто' : ''].filter(Boolean).join(' · ')
     };
   }
 
@@ -108,7 +110,7 @@
       else if (s.modelPick === OTHER && !s.model.trim()) e.model = 'Напишіть модель — як у документах на авто.';
     }
     if (step === 2 && !c.sum) e.pick = MSG.pick;
-    if (step === 4) { if (!s.date) e.date = MSG.date; if (!s.time) e.time = MSG.time; }
+    if (step === 4) { if (!s.date) e.date = MSG.date; else if (isSunday(s.date)) e.date = 'У неділю студія зачинена. Оберіть день з понеділка по суботу.'; if (!s.time) e.time = MSG.time; }
     if (step === 6) {
       if (!s.name.trim()) e.name = MSG.name;
       if (!PHONE_RE.test(s.phone.trim())) e.phone = MSG.phone;
@@ -203,15 +205,25 @@
     if (s.step === 6) {
       h += '<form novalidate style="display: flex; flex-direction: column; gap: 10px"><h3>Куди надсилати підтвердження і фото?</h3><p style="color: #444; font-size: 15px">' + esc(c.summary) + '</p>';
       h += input('calc-name', 'name', 'Імʼя *', 'text') + input('calc-phone', 'phone', 'Телефон *', 'tel', '+49 …', 'Фото етапів надішлемо у WhatsApp на цей номер') + input('calc-email', 'email', 'Email *', 'email', 'name@mail.de');
+      h += '<label class="check"><input type="checkbox" data-k="loaner"' + (s.loaner ? ' checked' : '') + '> Потрібне підмінне авто на час роботи</label>';
       h += '<div class="field"><label for="calc-comment">Коментар (необовʼязково)</label><textarea id="calc-comment" data-k="comment" rows="3" placeholder="напр. подряпина на лівому крилі">' + esc(s.comment) + '</textarea></div>';
       h += '<p class="muted" style="font-size: 14px">Надсилаючи заявку, ви погоджуєтеся з обробкою даних — <a href="/datenschutz.html">Datenschutz</a>.</p><button type="submit" class="btn self" style="min-height: 52px">Надіслати заявку й забронювати дату</button></form>';
     }
     if (s.step === 7) {
-      h += '<div style="display: flex; flex-direction: column; gap: 16px"><h2>Заявку отримали. Ось що буде далі</h2><p style="color: #444">' + esc(c.summary) + '</p><ol class="timeline">';
-      h += '<li><strong>[Коли]</strong> — підтвердимо дату і час у WhatsApp.</li><li><strong>За день до здачі</strong> — нагадаємо і надішлемо адресу.</li><li><strong>' + esc(when()) + '</strong> — огляд при вас: точна ціна і година.</li><li style="padding-bottom: 0"><strong>Під час роботи</strong> — фото кожного етапу з часом.</li></ol>';
-      h += '<div style="display: flex; flex-wrap: wrap; gap: 10px"><button type="button" class="btn" data-act="cal">Додати в календар</button><button type="button" class="btn ghost" data-act="change">Змінити дату</button></div>';
-      if (s.calAdded) h += '<p role="status">Подію додано в календар (у прототипі — імітація).</p>';
-      h += '</div>';
+      h += '<div class="sent"><p><strong>Заявку надіслано.</strong> ' + esc(c.summary) + '</p><button type="button" class="btn ghost" data-act="openModal">Що буде далі</button></div>';
+      if (!s.modalClosed) {
+        h += '<div class="modal-backdrop" data-act="closeModal"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="thx-title">';
+        h += '<button type="button" class="modal-x" data-act="closeModal" aria-label="Закрити">×</button>';
+        h += '<h2 id="thx-title">Дякуємо' + (s.name ? ', ' + esc(s.name) : '') + '! Заявку отримали</h2><p style="color: #444">' + esc(c.summary) + '</p><ol class="timeline">';
+        h += '<li><strong>Одразу</strong> — лист з розрахунком і датою на ' + esc(s.email || 'ваш email') + '.</li>';
+        h += '<li><strong>[Коли]</strong> — підтвердимо дату й годину у WhatsApp' + (s.loaner ? ' і підмінне авто' : '') + '.</li>';
+        h += '<li><strong>За день до здачі</strong> — нагадування на email і у WhatsApp з адресою.</li>';
+        h += '<li><strong>' + esc(when()) + '</strong> — огляд при вас: точна ціна й година.</li>';
+        h += '<li style="padding-bottom: 0"><strong>Під час роботи</strong> — фото кожного етапу з часом.</li></ol>';
+        h += '<div style="display: flex; flex-wrap: wrap; gap: 10px"><button type="button" class="btn" data-act="cal">Додати в календар</button><button type="button" class="btn ghost" data-act="change">Змінити дату</button></div>';
+        if (s.calAdded) h += '<p role="status">Подію додано в календар (у прототипі — імітація).</p>';
+        h += '</div></div>';
+      }
     }
     if (s.step <= 6) {
       h += '<div class="nav">' + (s.step > 1 ? '<button type="button" class="btn ghost" data-act="back">← Назад</button>' : '') + (s.step <= 4 ? '<button type="button" class="btn next" data-act="next">' + (s.step === 4 ? 'Показати ціну й годину' : 'Далі') + '</button>' : '') + '</div>';
@@ -227,7 +239,7 @@
   }
 
   root.addEventListener('input', function (ev) { var k = ev.target.getAttribute('data-k'); if (k) s[k] = ev.target.value; });
-  root.addEventListener('change', function (ev) { var k = ev.target.getAttribute('data-k'); if (k) { s[k] = ev.target.value; if (k === 'make') { s.modelPick = ''; s.model = ''; s.err = {}; render(); } else if (k === 'modelPick') { s.model = ''; s.err = {}; render(); } else if (k === 'time') render(); } });
+  root.addEventListener('change', function (ev) { var k = ev.target.getAttribute('data-k'); if (k) { s[k] = ev.target.type === 'checkbox' ? ev.target.checked : ev.target.value; if (k === 'make') { s.modelPick = ''; s.model = ''; s.err = {}; render(); } else if (k === 'modelPick') { s.model = ''; s.err = {}; render(); } else if (k === 'time') render(); } });
   root.addEventListener('submit', function (ev) { ev.preventDefault(); go(7); });
   root.addEventListener('click', function (ev) {
     var b = ev.target.closest('button');
@@ -245,8 +257,12 @@
     else if (d.act === 'openSave') { s.showSave = true; render(); }
     else if (d.act === 'sendSave') { if (EMAIL_RE.test(s.saveEmail.trim())) { s.saved = true; s.err = {}; } else { s.saved = false; s.err = { save: MSG.email }; } render(); }
     else if (d.act === 'cal') { s.calAdded = true; render(); }
-    else if (d.act === 'change') { s.step = 4; s.calAdded = false; render(); }
+    else if (d.act === 'closeModal') { if (ev.target.closest('.modal') && !ev.target.closest('.modal-x')) return; s.modalClosed = true; render(); }
+    else if (d.act === 'openModal') { s.modalClosed = false; render(); }
+    else if (d.act === 'change') { s.step = 4; s.calAdded = false; s.modalClosed = false; render(); }
   });
+
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && s.step === 7 && !s.modalClosed) { s.modalClosed = true; render(); } });
 
   // Кнопки на картках послуг і пакетів відкривають калькулятор з уже обраним варіантом
   document.addEventListener('click', function (ev) {
